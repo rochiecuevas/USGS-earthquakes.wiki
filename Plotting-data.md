@@ -2,7 +2,7 @@ JavaScript libraries D3 and Leaflet were used to bring life to the USGS dataset.
 
 ![quake-map](https://github.com/rochiecuevas/USGS-earthquakes/blob/master/Screenshots/quake_map.png)
 
-The crucial steps in creating this interactive map is the development of a function that creates the layer group of earthquake markers and the development of a function that creates maps using this layer group and base layers. Once these are set, the data from the USGS can be plugged in and __Today's Earthquakes__ can be visualised.
+The crucial steps in creating this interactive map is the development of a [function that creates the layer group of earthquake markers](https://github.com/rochiecuevas/USGS-earthquakes/wiki/Plotting-data#create-the-marker-layer-containing-earthquake-markers) and the development of a [function that creates maps](https://github.com/rochiecuevas/USGS-earthquakes/wiki/Plotting-data#create-the-map) using this layer group and base layers. Once these are set, the data from the USGS can be plugged in and __Today's Earthquakes__ can be visualised.
 
 ## Resources/[logic.js](https://github.com/rochiecuevas/USGS-earthquakes/blob/master/Resources/logic.js)
 The data comes from the USGS earthquake API.
