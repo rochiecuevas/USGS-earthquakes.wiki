@@ -8,7 +8,7 @@ The data comes from the USGS earthquake API.
     // Define the USGS earthquake data URL
     var quakeURL = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson";
 
-The data would eventually be passed to a function called "createFeatures". This function assigns a marker to the coordinates of each earthquake. First, it creates an empty array.
+The data would eventually be passed to a function called "createFeatures". This function assigns a marker to the coordinates of each earthquake. The group of markers eventually become a map layer distinct from the base layers of the map. To create the layer of markers, the first step in the function is to create an empty array.
 
     function createFeatures(earthquakeData) {
         // (1) Create an empty array
@@ -40,7 +40,7 @@ Third, it loops through the earthquake data and assigns a circle marker to each 
         // (1) Create an empty array
         // (2) Create a function that will be used to colour the markers
 
-        // (3) Loop through the earthquakeData array
+        // (3) Loop through the earthquakeData array...
         for (var i = 0; i < earthquakeData.length; i ++){
 
             // (3a) Create a circle marker for each earthquake coordinate with radius proportional 
@@ -84,7 +84,7 @@ Each marker (following colour and size specifications; accompanied by a tooltip)
         // (1) Create an empty array
         // (2) Create a function that will be used to colour the markers
 
-        // (3) Loop through the earthquakeData array
+        // (3) Loop through the earthquakeData array...
             for (var i = 0; i < earthquakeData.length; i ++){
 
                // (3a) Create a circle marker...
@@ -95,4 +95,26 @@ Each marker (following colour and size specifications; accompanied by a tooltip)
                // (3b) Add each marker to the empty array
                earthquakeMarkers.push(marker);
            };    
+    };
+
+The fourth step is creating a layer group containing the markers. This makes adding overlay layers easy because markers do not need to be added removed individually.
+
+    function createFeatures(earthquakeData) {
+        // (1) Create an empty array
+        // (2) Create a function that will be used to colour the markers
+        // (3) Loop through the earthquakeData array, create markers representing earthquakes
+
+        // (4) Create an earthquake layerGroup
+        var earthquakes = L.layerGroup(earthquakeMarkers);
+    };
+
+Lastly, the createFeatures function sends the earthquake marker layer to another function called "createMap".
+
+    function createFeatures(earthquakeData) {
+        // (1) Create an empty array
+        // (2) Create a function that will be used to colour the markers
+        // (3) Loop through the earthquakeData array, create markers representing earthquakes
+        // (4) Create an earthquake layerGroup
+        // (5) Send the earthquakes layer to the createMap function
+        createMap(earthquakes);
     };
