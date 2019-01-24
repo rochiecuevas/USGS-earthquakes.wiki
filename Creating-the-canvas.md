@@ -1,3 +1,7 @@
+Visualising data on a map requires a canvas onto which the map is rendered. In this case, index.html is the canvas where the content is directed from events in Resources/[logic.js](https://github.com/rochiecuevas/USGS-earthquakes/blob/master/Resources/logic.js). Resources/[style.css](https://github.com/rochiecuevas/USGS-earthquakes/blob/master/Resources/style.css), on the other hand, formats index.html so that when the map and the layers are rendered, they look as they are intended.
+
+__NB:__ Once index.html and style.css are created, the map will not appear because it has not yet been loaded. logic.js is required to make the map and its markers to appear.
+
 # [index.html](https://github.com/rochiecuevas/USGS-earthquakes/blob/master/index.html)
 ## Head
 The `<head>` section of index.html contains `<meta>` HTML tags that provide additional settings for different browsers, the character set used, and how the screen is viewed on different devices. These settings are automatically filled in by Visual Studio Code.
