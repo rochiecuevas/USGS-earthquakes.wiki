@@ -10,7 +10,7 @@ This wiki details how __Today's Earthquakes__ was built. But first, some pre-req
 
 |File|Description|
 |---|---|
-|[index.html]()https://github.com/rochiecuevas/USGS-earthquakes/blob/master/index.html|landing page containing two sections: (1) hero and (2) earthquake map|
+|[index.html](https://github.com/rochiecuevas/USGS-earthquakes/blob/master/index.html)|landing page containing two sections: (1) hero and (2) earthquake map|
 |Resources/[logic.js](https://github.com/rochiecuevas/USGS-earthquakes/blob/master/Resources/logic.js)|Leaflet.js and D3.js used to get information from the JSON-formatted USGS data|
 |Resources/config.js|not found in the repository (stored locally); contains the API key for Mapbox|
 |Resources/[style.css](https://github.com/rochiecuevas/USGS-earthquakes/blob/master/Resources/style.css)|formatting information for the HTML file|
