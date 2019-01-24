@@ -27,10 +27,10 @@ Aside from meta settings, the `<head>` also contains the links to the CSS files 
 The `<body>` section of index.html is composed of two sections, the hero section and the map section. 
 
 ### Hero section 
-This section contains introductory text about earthquakes and the USGS data on a background containing an image of an earthquake-cracked road in Trinidad and Tobago. It also contains a "Start" button that directs the reader to the map. Setting the html up closely followed the code as described in the [UFO-Sightings project wiki](https://github.com/rochiecuevas/UFO_Sightings/wiki/2.-Developing-the-landing-page) and will not be detailed here. 
+This section contains introductory text about earthquakes and the USGS data on a background containing an image of an earthquake-cracked road in Trinidad and Tobago. It also contains a "Start" button that directs the reader to the map. Setting index.html up closely followed the code as described in the [UFO-Sightings project wiki](https://github.com/rochiecuevas/UFO_Sightings/wiki/2.-Developing-the-landing-page) and will not be detailed here. 
 
 ### Map section
-This section, which is relatively short, just contains a div with id "map". This is where the map with the tile layers and the earthquake data overlay are added through D3.js and Leaflet.js.
+This section, which is relatively short, just contains a div HTML tag with id selector set to "map". This is where the map with the tile layers and the earthquake data overlay are added through D3.js and Leaflet.js.
 
     <section id = "map">
         <!-- Insert map here -->
@@ -38,7 +38,7 @@ This section, which is relatively short, just contains a div with id "map". This
     </section>
 
 ### JavaScript scripts
-Just before the `</body>` tag and right after the hero and the map sections, JavaScript scripts that call the [D3.js](https://d3js.org/) and the [Leaflet.js](https://leafletjs.com/) libraries are found.
+Just before the closing `</body>` HTML tag and right after the hero and the map sections, JavaScript scripts that call the [D3.js](https://d3js.org/) and the [Leaflet.js](https://leafletjs.com/) libraries are found.
 
     <!-- D3 JS -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/4.5.0/d3.min.js"></script>
@@ -57,7 +57,7 @@ The code for calling the API for Mapbox is also found in this part of index.html
 # Resources/[style.css](https://github.com/rochiecuevas/USGS-earthquakes/blob/master/Resources/style.css)
 style.css is the custom CSS for this project. It provides formatting information for the different contents of index.html, referred to by their HTML tags. Developing the [custom CSS for the hero section of index.html](https://github.com/rochiecuevas/UFO_Sightings/wiki/2.-Developing-the-landing-page) has been described previously and will not be detailed in this project.
 
-On the other hand, the map section contains a legend for the earthquake magnitudes and their colour assignments. The legend is assigned to the "info-legend" class. Hence, in CSS, it is referred to by ".info-legend", where the period indicates that it is a class selector.
+On the other hand, the map section contains a legend for the earthquake magnitudes and their colour assignments. The legend is assigned to the "info-legend" class selector. Hence, in CSS, it is referred to by ".info-legend", where the period indicates that it is a class selector.
 
 The legend is positioned on the bottom-right of the map, directly on water somewhere in the south Pacific Ocean east of New Zealand; hence the legend looks elegant and uncluttered with a transparent background and white text.
 
