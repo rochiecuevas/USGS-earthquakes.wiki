@@ -8,7 +8,8 @@ The data comes from the USGS earthquake API.
     // Define the USGS earthquake data URL
     var quakeURL = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson";
 
-The data would eventually be passed to a function called "createFeatures". This function assigns a marker to the coordinates of each earthquake. The group of markers eventually become a map layer distinct from the base layers of the map. To create the layer of markers, the first step in the function is to create an empty array.
+### Create the marker layer containing earthquake markers
+The data from quakeURL would eventually be passed to a function called "createFeatures". This function assigns a marker to the coordinates of each earthquake. The group of markers eventually become a map layer distinct from the base layers of the map. To create the layer of markers, the first step in the function is to create an empty array.
 
     function createFeatures(earthquakeData) {
         // (1) Create an empty array
@@ -118,3 +119,29 @@ Lastly, the createFeatures function sends the earthquake marker layer to another
         // (5) Send the earthquakes layer to the createMap function
         createMap(earthquakes);
     };
+
+### Create the map
+The world map consists of four layers: three base layers and one overlay layer. It also contains a legend. Building it, therefore, requires several steps. This is done using the "createMap" function, which calls the layer group developed using the createFeatures function.
+
+The first step is to create the tile layers. There are three tile layers for the map in __Today's Earthquakes__ and the code to generate the streetMap tile layer is shown below as an example.
+
+    function createMap(earthquakes) {
+
+    // (1) Define the tile layers
+    var streetMap = L.tileLayer("https://api.tiles.mapbox.com/v4/{id}/{z}/{x}/{y}.png?access_token={accessToken}", {
+    attribution: "Map data &copy; <a href=\"https://www.openstreetmap.org/\">OpenStreetMap</a> contributors, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC-BY-SA</a>, Imagery © <a href=\"https://www.mapbox.com/\">Mapbox</a>",
+    maxZoom: 18,
+    id: "mapbox.streets", // can be changed (see Table 1)
+    accessToken: API_KEY
+    });
+    };
+
+The tile layer is sourced from the [Mapbox](https://www.mapbox.com/) API, whose link is seen above. To access it requires getting an API key. This can be obtained upon registration at Mapbox's website and stored in the config.js file. This file is not in the public repository for security purposes. The `{id}` refers to the type of tile layer. In this project, three tile layers were used. Hence, defining the three tile layers just means changing the id specification in the script above (Table 1). Check out the options in [Mapbox maps](https://www.mapbox.com/maps/streets/).
+
+Table 1. id's for the different mapbox tile layers used in the project
+
+|tile layer variable|{id}|
+|---|---|
+|var streetMap|"mapbox.streets"|
+|var darkMap|"mapbox.dark"|
+|var satelliteMap|"mapbox.satellite"|
