@@ -49,3 +49,25 @@ The code for calling the API for Mapbox is also found in this part of index.html
 
     <!-- Custom JS -->
     <script type="text/javascript" src="Resources/logic.js"></script>
+
+# Resources/[style.css](https://github.com/rochiecuevas/USGS-earthquakes/blob/master/Resources/style.css)
+style.css is the custom CSS for this project. It provides formatting information for the different contents of index.html, referred to by their HTML tags. Developing the [custom CSS for the hero section of index.html](https://github.com/rochiecuevas/UFO_Sightings/wiki/2.-Developing-the-landing-page) has been described previously and will not be detailed in this project.
+
+On the other hand, the map section contains a legend for the earthquake magnitudes and their colour assignments. The legend is assigned to the "info-legend" class. Hence, in CSS, it is referred to by ".info-legend", where the period indicates that it is a class selector.
+
+The legend is positioned on the bottom-right of the map, directly on water somewhere in the south Pacific Ocean east of New Zealand; hence the legend looks elegant and uncluttered with a transparent background and white text.
+
+    .info-legend {
+     background-color: transparent;
+     line-height: 18px;
+     color: white;
+     }
+
+Each element in the array of earthquake magnitude ranges is referred to as the jth element in that array (refer to [logic.js](https://github.com/rochiecuevas/USGS-earthquakes/blob/master/Resources/logic.js)). Therefore, formatting these elements required adding "j" in the CSS file when referring to each element.
+
+    .info-legend j {
+    width: 18px;
+    height: 18px;
+    float: left;
+    margin-right: 8px;
+    }
