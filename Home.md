@@ -6,15 +6,27 @@ The United States Geological Survey (USGS) Earthquake Hazards Programme provides
 This wiki details how __Today's Earthquakes__ was built. But first, some pre-requisites to get the earth shaking.
 
 ## Getting Started
-Data on [earthquakes from the past 24 hours](https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson) is publicly available in JSON format through the USGS. This data contains coordinates for each earthquake, as well as information about its depth, magnitude, significance, time of occurrence, and location description.
+Data on [earthquakes from the past 24 hours](https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson) is publicly available in JSON format through the USGS. This data contains coordinates for each earthquake, as well as information about its depth, magnitude, significance, time of occurrence, and location description (Fig 1).
 
 ![API](https://github.com/rochiecuevas/USGS-earthquakes/blob/master/Resources/API-screenshot.png)
 Fig 1. Screenshot of the JSON-formatted data updated by USGS every five minutes
 
-## Files
-Four files are required to map the earthquakes and to add information about them in tooltips (Table 1). The image used in the hero section of the HTML was downloaded from the [Loop T&T](http://www.looptt.com/content/10-worst-earthquakes-tt) news article, though there were no details for attribution.
+When visualising the earthquake data, ensure that the python server is running. To do so, follow the steps in Table 1.
 
-Table 1. File names and their descriptions 
+Table 1. Steps in running the python server
+
+|Step No.|Description|Code|
+|---|---|---|
+|1|Open index.html in Terminal|`USGS-earthquakes rochiecuevas$`|
+|2|Activate the virtual environment in Terminal|`USGS-earthquakes rochiecuevas$ source activate PythonData`|
+|3|Activate the Python server|`USGS-earthquakes rochiecuevas$ python -m http.server`|
+|4|Copy the http port activated by the Python server ([http://0.0.0.0:8000/](http://0.0.0.0:8000/)) to the address box of the Firefox internet browser|![quake-map](https://github.com/rochiecuevas/USGS-earthquakes/blob/master/Screenshots/quake_map.png)|
+
+
+## Files
+Four files are required to map the earthquakes and to add information about them in tooltips (Table 2). The image used in the hero section of the HTML was downloaded from the [Loop T&T](http://www.looptt.com/content/10-worst-earthquakes-tt) news article, though there were no details for attribution.
+
+Table 2. File names and their descriptions 
 
 |File|Description|
 |---|---|
