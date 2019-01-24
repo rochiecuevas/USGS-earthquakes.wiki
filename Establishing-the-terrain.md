@@ -8,7 +8,16 @@ An additional meta setting was added because USGS earthquake data is updated eve
     <meta http-equiv = "refresh" content = "300">
 
 ### CSS scripts
+Aside from meta settings, the `<head>` also contains the links to the CSS files used to format index.html. The custom and the Bootstrap CSS codes are defined, as well as the CSS for Leaflet.js.
 
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.0.0-rc.3/dist/leaflet.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" type="text/css" href="Resources/style.css">
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
 
 ## Body
 The `<body>` section of index.html is composed of two sections, the hero section and the map section. 
