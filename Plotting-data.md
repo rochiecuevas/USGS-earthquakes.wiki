@@ -223,40 +223,69 @@ The map is now operational! It contains the markers of different sizes and colou
 
 When this legend is added, it creates a new `<div>` HTML tag with the "info-legend" class selector. The text for the magnitude classes are found in the "categories" array while the colours used in the "customColor" function are listed in the "colours" array. The title of the legend is contained in the "labels" array. The `<strong>` HTML tags make the title's font bold.
 
-        var legend = L.control({position: "bottomright"});
+    var legend = L.control({position: "bottomright"});
 
-        legend.onAdd = function() {
-            var div = L.DomUtil.create("div", "info-legend");
-            var categories = ["1–2", "2–4", "4–5", "5–6", "6–7", "7–8", "<8"]
-            var colours = ["#ffffb2", "#fed976", "#feb24c", "#fd8d3c", "#fc4e2a", "#e31a1c", "#b10026"];
-            var labels = ['<strong>Magnitude:</strong>'];
-        };
+    legend.onAdd = function() {
+
+        // (6a) Define the legend div and the arrays
+        var div = L.DomUtil.create("div", "info-legend");
+        var categories = ["1–2", "2–4", "4–5", "5–6", "6–7", "7–8", "<8"]
+        var colours = ["#ffffb2", "#fed976", "#feb24c", "#fd8d3c", "#fc4e2a", "#e31a1c", "#b10026"];
+        var labels = ['<strong>Magnitude:</strong>'];
+    };
 
 But the mere defining of arrays does not create the legend. To create the legend with a vertical stack of coloured boxes and magnitude classes beside it, a for loop is used within the function that adds the legend.
 
-        var legend = L.control({position: "bottomright"});
+    var legend = L.control({position: "bottomright"});
 
-        legend.onAdd = function() {
-            var div = L.DomUtil.create("div", "info-legend");
-            var categories = ["1–2", "2–4", "4–5", "5–6", "6–7", "7–8", "<8"]
-            var colours = ["#ffffb2", "#fed976", "#feb24c", "#fd8d3c", "#fc4e2a", "#e31a1c", "#b10026"];
-            var labels = ['<strong>Magnitude:</strong>'];
+    legend.onAdd = function() {
+        // (6a) Define the legend div and the arrays
 
-            // Loop through the categories 
-            for (var j = 0; j < categories.length; j++) {
-        
-                // Place a square on the left for each category in the inner HTML, then add to the labels array
-                // The square is a colour block, hence there is no text between <j></j>
-                div.innerHTML += labels.push(
-                    '<j style = "background:' + colours[j] + '"></j>' + categories[j]
-                );
-            };
-
-            // Creates a vertical stack of coloured boxes and labels
-            div.innerHTML = labels.join('<br>')
-
-        return div;
+        // (6b) Loop through the categories 
+        for (var j = 0; j < categories.length; j++) {};
     };
 
-    legend.addTo(map);
-    
+This for-loop creates a square colour block for each element in the "categories" array and puts the corresponding categories element (magnitude) beside it. The colour block-magnitude pair is then added to the inner HTML of the info-legend div and to the labels array.
+
+    // (6b) Loop through the categories... 
+    for (var j = 0; j < categories.length; j++) {
+
+        // Place a square on the left for each category in the inner HTML, then add to the labels array
+        // The square is a colour block, hence there is no text between <j></j>
+            div.innerHTML += labels.push(
+                '<j style = "background:' + colours[j] + '"></j>' + categories[j]
+            );
+    };
+
+The labels array becomes populated, in addition to the first element (the legend title). To create the vertical stack of colour squares and magnitudes, the labels were "joined" at the line break (`<br>`).
+
+    legend.onAdd = function() {
+        // (6a) Create the legend div and define the arrays which are the sources of information for the legend div
+        // (6b) Loop through the categories, add the colour box-magnitude combinations to the labels array, div inner HTML
+       
+        // (6c) Create a vertical stack of coloured boxes and labels
+        div.innerHTML = labels.join('<br>');
+    };
+
+Ultimately, the function used to add the legend returns the created and populated legend div.
+
+    legend.onAdd = function() {
+        // (6a) Create the legend div and define the arrays which are the sources of information for the legend div
+        // (6b) Loop through the categories, add the colour box-magnitude combinations to the labels array, div inner HTML
+        // (6c) Create a vertical stack of coloured boxes and labels
+        // (6d) Function outputs the created and populated div
+    };
+
+The legend is then added to the map.
+
+    function createMap(earthquakes) {
+        // (1) Define the tile layers
+        // (2) Define a baseMap that contains the three tile layers
+        // (3) Create an overlayMap that contains the earthquake markers layer
+        // (4) Create the map, centred somewhere near 20ºN and 10ºE
+        // (5) Create a layer control to pass the baseMap and the overlayMap and add it to the map
+        // (6) Create a legend and add it to the map
+
+        // (7) Add legend to the map
+        legend.addTo(map);
+    };
