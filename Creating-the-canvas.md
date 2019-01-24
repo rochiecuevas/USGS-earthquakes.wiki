@@ -2,8 +2,8 @@ Visualising data on a map requires a canvas onto which the map is rendered. In t
 
 __NB:__ Once index.html and style.css are created, the map will not appear because it has not yet been loaded. logic.js is required to make the map and its markers to appear.
 
-# [index.html](https://github.com/rochiecuevas/USGS-earthquakes/blob/master/index.html)
-## Head
+## [index.html](https://github.com/rochiecuevas/USGS-earthquakes/blob/master/index.html)
+### Head
 The `<head>` section of index.html contains `<meta>` HTML tags that provide additional settings for different browsers, the character set used, and how the screen is viewed on different devices. These settings are automatically filled in by Visual Studio Code.
 
 An additional meta setting was added because USGS earthquake data is updated every five minutes. The extra script makes the map reload *automatically* every five minutes. Hence, if an earthquake occurred within the last five minutes, it will be loaded onto the map without the need to manually hit the refresh button of the browser.
@@ -11,7 +11,7 @@ An additional meta setting was added because USGS earthquake data is updated eve
     <!-- Update page every five minutes (300sec) -->
     <meta http-equiv = "refresh" content = "300">
 
-### CSS scripts
+#### CSS scripts
 Aside from meta settings, the `<head>` also contains the links to the CSS files used to format index.html. The custom and the Bootstrap CSS codes are defined, as well as the CSS for Leaflet.js.
 
     <!-- Leaflet CSS -->
@@ -23,13 +23,13 @@ Aside from meta settings, the `<head>` also contains the links to the CSS files 
     <!-- Bootstrap -->
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
 
-## Body
+### Body
 The `<body>` section of index.html is composed of two sections, the hero section and the map section. 
 
-### Hero section 
+#### Hero section 
 This section contains introductory text about earthquakes and the USGS data on a background containing an image of an earthquake-cracked road in Trinidad and Tobago. It also contains a "Start" button that directs the reader to the map. Setting index.html up closely followed the code as described in the [UFO-Sightings project wiki](https://github.com/rochiecuevas/UFO_Sightings/wiki/2.-Developing-the-landing-page) and will not be detailed here. 
 
-### Map section
+#### Map section
 This section, which is relatively short, just contains a div HTML tag with id selector set to "map". This is where the map with the tile layers and the earthquake data overlay are added through D3.js and Leaflet.js.
 
     <section id = "map">
@@ -37,7 +37,7 @@ This section, which is relatively short, just contains a div HTML tag with id se
         <div id="map"></div>
     </section>
 
-### JavaScript scripts
+#### JavaScript scripts
 Just before the closing `</body>` HTML tag and right after the hero and the map sections, JavaScript scripts that call the [D3.js](https://d3js.org/) and the [Leaflet.js](https://leafletjs.com/) libraries are found.
 
     <!-- D3 JS -->
@@ -54,7 +54,7 @@ The code for calling the API for Mapbox is also found in this part of index.html
     <!-- Custom JS -->
     <script type="text/javascript" src="Resources/logic.js"></script>
 
-# Resources/[style.css](https://github.com/rochiecuevas/USGS-earthquakes/blob/master/Resources/style.css)
+## Resources/[style.css](https://github.com/rochiecuevas/USGS-earthquakes/blob/master/Resources/style.css)
 style.css is the custom CSS for this project. It provides formatting information for the different contents of index.html, referred to by their HTML tags. Developing the [custom CSS for the hero section of index.html](https://github.com/rochiecuevas/UFO_Sightings/wiki/2.-Developing-the-landing-page) has been described previously and will not be detailed in this project.
 
 On the other hand, the map section contains a legend for the earthquake magnitudes and their colour assignments. The legend is assigned to the "info-legend" class selector. Hence, in CSS, it is referred to by ".info-legend", where the period indicates that it is a class selector.
