@@ -6,7 +6,15 @@ The United States Geological Survey (USGS) Earthquake Hazards Programme provides
 This wiki details how __Today's Earthquakes__ was built. But first, some pre-requisites to get the earth shaking.
 
 ## Getting Started
+Data on [earthquakes from the past 24 hours](https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson) is publicly available in JSON format through the USGS. This data contains coordinates for each earthquake, as well as information about its depth, magnitude, significance, time of occurrence, and location description.
+
+![API](https://github.com/rochiecuevas/USGS-earthquakes/blob/master/Resources/API-screenshot.png)
+Fig 1. Screenshot of the JSON-formatted data updated by USGS every five minutes
+
 ## Files
+Four files are required to map the earthquakes and to add information about them in tooltips (Table 1). The image used in the hero section of the HTML was downloaded from the [Loop T&T](http://www.looptt.com/content/10-worst-earthquakes-tt) news article, though there were no details for attribution.
+
+Table 1. File names and their descriptions 
 
 |File|Description|
 |---|---|
