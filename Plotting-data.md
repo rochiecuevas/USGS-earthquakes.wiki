@@ -2,6 +2,8 @@ JavaScript libraries D3 and Leaflet were used to bring life to the USGS dataset.
 
 ![quake-map](https://github.com/rochiecuevas/USGS-earthquakes/blob/master/Screenshots/quake_map.png)
 
+The crucial steps in creating this interactive map is the development of a function that creates the layer group of earthquake markers and the development of a function that creates maps using this layer group and base layers. Once these are set, the data from the USGS can be plugged in and __Today's Earthquakes__ can be visualised.
+
 ## Resources/[logic.js](https://github.com/rochiecuevas/USGS-earthquakes/blob/master/Resources/logic.js)
 The data comes from the USGS earthquake API.
 
@@ -116,6 +118,7 @@ Lastly, the createFeatures function sends the earthquake marker layer to another
         // (2) Create a function that will be used to colour the markers
         // (3) Loop through the earthquakeData array, create markers representing earthquakes
         // (4) Create an earthquake layerGroup
+
         // (5) Send the earthquakes layer to the createMap function
         createMap(earthquakes);
     };
@@ -208,7 +211,7 @@ Note that the different map layers are placed in an array, without specifying wh
         control.addTo(map);
     };
 
-The map is now operational! It contains the markers of different sizes and colours. It also has three base layers for readers to choose from. Also, it updates every five minutes, ensuring that readers have the latest earthquake information on their screens. However, to know the magnitude of an earthquake, the reader still needs to click on its marker and read the tooltip. To make sure that an estimation can be made based on the colour, a legend is added at the bottom right side of the map. The code for the legend has been adapted from [https://stackoverflow.com/a/31044581](https://stackoverflow.com/a/31044581).
+The map is becoming operational! It now theoretically contains the markers of different sizes and colours. It also has three base layers for readers to choose from. Also, it updates every five minutes, ensuring that readers have the latest earthquake information on their screens, once the earthquake data has been accessed from the quakeURL. However, to know the magnitude of an earthquake, the reader still needs to click on its marker and read the tooltip. To make sure that an estimation can be made based on the colour, a legend is added at the bottom right side of the map. The code for the legend has been adapted from [https://stackoverflow.com/a/31044581](https://stackoverflow.com/a/31044581).
 
     function createMap(earthquakes) {
         // (1) Define the tile layers
@@ -289,3 +292,14 @@ The legend is then added to the map.
         // (7) Add legend to the map
         legend.addTo(map);
     };
+
+The map is complete. To populate the earthquake markers, it is now time to access the USGS data.
+
+    // Perform a GET request to the USGS API endpoint
+    d3.json(quakeURL, function(error, response){
+        if (error) throw error;
+
+        // Send the response.features (array) to the createFeatures function
+        var earthquakeData = response.features
+        createFeatures(earthquakeData); // response.features = earthquakeData
+    });
