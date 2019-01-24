@@ -134,6 +134,9 @@ The first step is to create the tile layers. There are three tile layers for the
     id: "mapbox.streets", // can be changed (see Table 1)
     accessToken: API_KEY
     });
+
+    var satelliteMap;
+    var darkMap;
     };
 
 The tile layer is sourced from the [Mapbox](https://www.mapbox.com/) API, whose link is seen above. To access it requires getting an API key. This can be obtained upon registration at Mapbox's website and stored in the config.js file. This file is not in the public repository for security purposes. The `{id}` refers to the type of tile layer. In this project, three tile layers were used. Hence, defining the three tile layers just means changing the id specification in the script above (Table 1). Check out the options in [Mapbox maps](https://www.mapbox.com/maps/streets/).
@@ -145,3 +148,115 @@ Table 1. id's for the different mapbox tile layers used in the project
 |var streetMap|"mapbox.streets"|
 |var darkMap|"mapbox.dark"|
 |var satelliteMap|"mapbox.satellite"|
+
+The second step in createMap is defining the base layer. It involves creating an object whose keys are the designations of each tile layer and the values are the tile layer variables.
+
+    function createMap(earthquakes) {
+        // (1) Define the tile layers
+
+        // (2) Define a baseMap that contains the three tile layers
+        var baseMap = {
+            "Street Map": streetMap,
+            "Satellite Map": satelliteMap,
+            "Dark Map": darkMap
+        };
+    };
+
+The third step is defining the overlay map. This involves creating an object whose key is the label for the earthquake markers layer and the value is the earthquakes variable.
+
+    function createMap(earthquakes) {
+        // (1) Define the tile layers
+        // (2) Define a baseMap that contains the three tile layers
+
+        // (3) Create an overlayMap that contains the earthquake markers layer
+        var overlayMap = {
+            "Earthquakes Today": earthquakes
+        };
+    };
+
+The fourth step is setting up the map. Because the map visualises global earthquake information, it is best to put the Atlantic Ocean in the centre of the map. Hence, the Americas are on the left side; Europe, Africa, Asia, and Oceania are on the right; and Antarctica is at the bottom. Also, the map zoom setting is at 2, which allows a wider view of the world map.
+
+    function createMap(earthquakes) {
+        // (1) Define the tile layers
+        // (2) Define a baseMap that contains the three tile layers
+        // (3) Create an overlayMap that contains the earthquake markers layer
+        
+        // (4) Create the map, centred somewhere near 20ºN and 10ºE
+        var MapCoords = [20, 10];
+        var mapZoomLevel = 2;
+
+        var map = L.map("map", {
+            center: MapCoords,
+            zoom: mapZoomLevel,
+            layers: [satelliteMap, darkMap, streetMap, earthquakes]
+        });
+    };
+
+Note that the different map layers are placed in an array, without specifying which ones are the base and the overlay layers. The fifth step is by creating layer control, so that the base layers can be selected using radio buttons (which means that readers cannot remove a base layer; hence a map is always present), and the overlay layer is selected using a tick box (which means that readers can choose to remove the overlay from the map).
+
+    function createMap(earthquakes) {
+        // (1) Define the tile layers
+        // (2) Define a baseMap that contains the three tile layers
+        // (3) Create an overlayMap that contains the earthquake markers layer
+        // (4) Create the map, centred somewhere near 20ºN and 10ºE
+
+        // (5) Create a layer control to pass the baseMap and the overlayMap and add it to the map
+        var control = L.control.layers(baseMap, overlayMap, {
+            collapsed: false
+        });
+    
+        control.addTo(map);
+    };
+
+The map is now operational! It contains the markers of different sizes and colours. It also has three base layers for readers to choose from. Also, it updates every five minutes, ensuring that readers have the latest earthquake information on their screens. However, to know the magnitude of an earthquake, the reader still needs to click on its marker and read the tooltip. To make sure that an estimation can be made based on the colour, a legend is added at the bottom right side of the map. The code for the legend has been adapted from [https://stackoverflow.com/a/31044581](https://stackoverflow.com/a/31044581).
+
+    function createMap(earthquakes) {
+        // (1) Define the tile layers
+        // (2) Define a baseMap that contains the three tile layers
+        // (3) Create an overlayMap that contains the earthquake markers layer
+        // (4) Create the map, centred somewhere near 20ºN and 10ºE
+        // (5) Create a layer control to pass the baseMap and the overlayMap and add it to the map
+
+        // (6) Create a legend and add it to the map
+        var legend = L.control({position: "bottomright"});
+    }; 
+
+When this legend is added, it creates a new `<div>` HTML tag with the "info-legend" class selector. The text for the magnitude classes are found in the "categories" array while the colours used in the "customColor" function are listed in the "colours" array. The title of the legend is contained in the "labels" array. The `<strong>` HTML tags make the title's font bold.
+
+        var legend = L.control({position: "bottomright"});
+
+        legend.onAdd = function() {
+            var div = L.DomUtil.create("div", "info-legend");
+            var categories = ["1–2", "2–4", "4–5", "5–6", "6–7", "7–8", "<8"]
+            var colours = ["#ffffb2", "#fed976", "#feb24c", "#fd8d3c", "#fc4e2a", "#e31a1c", "#b10026"];
+            var labels = ['<strong>Magnitude:</strong>'];
+        };
+
+But the mere defining of arrays does not create the legend. To create the legend with a vertical stack of coloured boxes and magnitude classes beside it, a for loop is used within the function that adds the legend.
+
+        var legend = L.control({position: "bottomright"});
+
+        legend.onAdd = function() {
+            var div = L.DomUtil.create("div", "info-legend");
+            var categories = ["1–2", "2–4", "4–5", "5–6", "6–7", "7–8", "<8"]
+            var colours = ["#ffffb2", "#fed976", "#feb24c", "#fd8d3c", "#fc4e2a", "#e31a1c", "#b10026"];
+            var labels = ['<strong>Magnitude:</strong>'];
+
+            // Loop through the categories 
+            for (var j = 0; j < categories.length; j++) {
+        
+                // Place a square on the left for each category in the inner HTML, then add to the labels array
+                // The square is a colour block, hence there is no text between <j></j>
+                div.innerHTML += labels.push(
+                    '<j style = "background:' + colours[j] + '"></j>' + categories[j]
+                );
+            };
+
+            // Creates a vertical stack of coloured boxes and labels
+            div.innerHTML = labels.join('<br>')
+
+        return div;
+    };
+
+    legend.addTo(map);
+    
