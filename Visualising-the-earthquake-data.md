@@ -1,0 +1,30 @@
+## [index.html](https://github.com/rochiecuevas/USGS-earthquakes/blob/master/index.html)
+The `<body>` section of [index.html](https://github.com/rochiecuevas/USGS-earthquakes/blob/master/index.html) is composed of two sections, the hero section and the map section. 
+
+### Hero section 
+This section contains introductory text about earthquakes and the USGS data on a background containing an image of an earthquake-cracked road in Trinidad and Tobago. It also contains a "Start" button that directs the reader to the map. Setting the html up closely followed the code as described in the [UFO-Sightings project wiki](https://github.com/rochiecuevas/UFO_Sightings/wiki/2.-Developing-the-landing-page) and will not be detailed here. 
+
+### Map section
+This section, which is relatively short, just contains a div with id "map". This is where the map with the tile layers and the earthquake data overlay are added through D3.js and Leaflet.js.
+
+    <section id = "map">
+        <!-- Insert map here -->
+        <div id="map"></div>
+    </section>
+
+### JavaScript Scripts
+Just before the `</body>` tag and right after the two sections, JavaScript scripts that call the [D3.js](https://d3js.org/) and the [Leaflet.js](https://leafletjs.com/) libraries are found.
+
+    <!-- D3 JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/4.5.0/d3.min.js"></script>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.0.0-rc.3/dist/leaflet.js"></script>
+
+The code for calling the API for Mapbox is also found in this part of index.html, as well as the code for calling the JavaScript file used for plotting the data and creating the map layers.
+
+    <!-- API Key -->
+    <script type="text/javascript" src="Resources/config.js"></script>
+
+    <!-- Custom JS -->
+    <script type="text/javascript" src="Resources/logic.js"></script>
